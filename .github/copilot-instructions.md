@@ -1,0 +1,9 @@
+- [x] Verify that the copilot-instructions.md file in the .github directory is created.
+- [x] Clarify Project Requirements (React + TypeScript + Vite; foco en frontend primero)
+- [x] Scaffold the Project (create-vite react-ts)
+- [x] Customize the Project (feature calculator + mock API + tests)
+- [x] Install Required Extensions (no requerido)
+- [x] Compile the Project (`npm run build` OK)
+- [x] Create and Run Task (no requerido)
+- [ ] Launch the Project (pendiente: confirmar modo debug/launch)
+- [x] Ensure Documentation is Complete (README actualizado)
