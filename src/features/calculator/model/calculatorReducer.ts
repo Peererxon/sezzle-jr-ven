@@ -1,7 +1,4 @@
-import type {
-	Operation,
-	ComputeRequest,
-} from "../../../shared/api/calculatorApi";
+import type { ComputeRequest } from "../../../shared/api/calculatorApi";
 import type { CalculatorAction, CalculatorState } from "./calculatorTypes";
 
 export const initialCalculatorState: CalculatorState = {

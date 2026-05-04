@@ -35,7 +35,7 @@ export function Calculator({ api }: Props) {
 			try {
 				toast.error(message);
 			} catch (_) {
-				/* noop in tests if no provider */
+				console.error("Error showing toast on calculator" + _);
 			}
 		}
 	}

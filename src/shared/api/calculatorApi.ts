@@ -53,3 +53,39 @@ export function createMockCalculatorApi(
 		},
 	};
 }
+
+type HttpComputeResponse = {
+	result: number;
+};
+
+type HttpErrorResponse = {
+	message?: string;
+};
+
+export function createHttpCalculatorApi(baseUrl: string): CalculatorApi {
+	const trimmedBaseUrl = baseUrl.replace(/\/$/, "");
+
+	return {
+		async compute(request) {
+			const response = await fetch(`${trimmedBaseUrl}/calc/compute`, {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify(request),
+			});
+
+			if (!response.ok) {
+				let errorMessage = "Compute failed";
+				try {
+					const errorBody = (await response.json()) as HttpErrorResponse;
+					if (errorBody.message) errorMessage = errorBody.message;
+				} catch (_) {
+					console.error("Error parsing error response from calculator API" + _);
+				}
+				throw new Error(errorMessage);
+			}
+
+			const data = (await response.json()) as HttpComputeResponse;
+			return data.result;
+		},
+	};
+}

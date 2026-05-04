@@ -1,4 +1,3 @@
-import React from "react";
 import type { Operation } from "../../../shared/api/calculatorApi";
 import { Spinner } from "../../../shared/ui/Spinner";
 
