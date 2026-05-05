@@ -1,11 +1,15 @@
+import { useMemo } from "react";
 import { useRawToast } from "./ToastProvider";
 
 export function useToast() {
 	const ctx = useRawToast();
-	return {
-		error: ctx.error,
-		info: ctx.info,
-	};
+	return useMemo(
+		() => ({
+			error: ctx.error,
+			info: ctx.info,
+		}),
+		[ctx],
+	);
 }
 
 export default useToast;
