@@ -1,6 +1,7 @@
 import "reflect-metadata";
 import { NestFactory } from "@nestjs/core";
 import { ValidationPipe } from "@nestjs/common";
+import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
 import { AppModule } from "./app.module";
 
 async function bootstrap() {
@@ -13,6 +14,14 @@ async function bootstrap() {
 			forbidNonWhitelisted: true,
 		}),
 	);
+
+	const swaggerConfig = new DocumentBuilder()
+		.setTitle("Calculator API")
+		.setDescription("API for calculator operations and greetings")
+		.setVersion("1.0.0")
+		.build();
+	const swaggerDocument = SwaggerModule.createDocument(app, swaggerConfig);
+	SwaggerModule.setup("docs", app, swaggerDocument);
 
 	const corsOrigin = (process.env.CORS_ORIGIN ?? "")
 		.split(",")

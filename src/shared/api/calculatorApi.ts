@@ -67,10 +67,13 @@ export function createHttpCalculatorApi(baseUrl: string): CalculatorApi {
 
 	return {
 		async compute(request) {
-			const response = await fetch(`${trimmedBaseUrl}/calc/compute`, {
+			const response = await fetch(`${trimmedBaseUrl}/calc/${request.op}`, {
 				method: "POST",
 				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify(request),
+				body: JSON.stringify({
+					firstOperand: request.firstOperand,
+					secondOperand: request.secondOperand,
+				}),
 			});
 
 			if (!response.ok) {

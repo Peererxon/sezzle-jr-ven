@@ -1,4 +1,4 @@
-FROM node:20-alpine AS build
+FROM node:24-alpine3.22 AS build
 WORKDIR /app
 COPY package*.json ./
 RUN npm install
@@ -7,7 +7,7 @@ ARG VITE_API_BASE_URL
 ENV VITE_API_BASE_URL=$VITE_API_BASE_URL
 RUN npm run build
 
-FROM node:20-alpine
+FROM node:24-alpine3.22 
 WORKDIR /app
 ENV NODE_ENV=production
 COPY --from=build /app/package.json ./package.json

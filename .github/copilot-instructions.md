@@ -5,5 +5,4 @@
 - [x] Install Required Extensions (no requerido)
 - [x] Compile the Project (`npm run build` OK)
 - [x] Create and Run Task (no requerido)
-- [ ] Launch the Project (pendiente: confirmar modo debug/launch)
 - [x] Ensure Documentation is Complete (README actualizado)

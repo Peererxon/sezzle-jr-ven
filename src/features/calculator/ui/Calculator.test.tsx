@@ -1,12 +1,21 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMockCalculatorApi } from "../../../shared/api/calculatorApi";
+import type { CalculatorService } from "../../../shared/api/calculatorService";
 import { Calculator } from "./Calculator";
+import ToastProvider from "../../../shared/ui/ToastProvider";
 
-describe("<Calculator />", () => {
+describe("<Calculator /> component", () => {
 	it("computes 1 + 2 = 3 via API", async () => {
 		const api = createMockCalculatorApi({ delayMs: 0 });
-		render(<Calculator api={api} />);
+		const service: CalculatorService = {
+			compute: (request) => api.compute(request),
+		};
+		render(
+			<ToastProvider>
+				<Calculator service={service} />
+			</ToastProvider>,
+		);
 
 		const user = userEvent.setup();
 
@@ -20,7 +29,14 @@ describe("<Calculator />", () => {
 
 	it("shows an error on division by zero", async () => {
 		const api = createMockCalculatorApi({ delayMs: 0 });
-		render(<Calculator api={api} />);
+		const service: CalculatorService = {
+			compute: (request) => api.compute(request),
+		};
+		render(
+			<ToastProvider>
+				<Calculator service={service} />
+			</ToastProvider>,
+		);
 
 		const user = userEvent.setup();
 

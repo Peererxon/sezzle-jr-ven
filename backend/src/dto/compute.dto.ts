@@ -1,18 +1,15 @@
-import { IsIn, IsNumber } from "class-validator";
+import { IsNumber } from "class-validator";
 import { Type } from "class-transformer";
-
-const operations = ["add", "sub", "mul", "div"] as const;
-export type Operation = (typeof operations)[number];
+import { ApiProperty } from "@nestjs/swagger";
 
 export class ComputeDto {
 	@Type(() => Number)
 	@IsNumber()
+	@ApiProperty({ example: 12 })
 	firstOperand!: number;
 
 	@Type(() => Number)
 	@IsNumber()
+	@ApiProperty({ example: 3 })
 	secondOperand!: number;
-
-	@IsIn(operations)
-	op!: Operation;
 }
